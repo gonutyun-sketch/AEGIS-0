@@ -1,29 +1,53 @@
 # AEGIS-0 | Public Research Edition v40-rc1
 
-**Local research prototype for limiting sensitive-data exposure after an account compromise.**
+A local, AI-assisted cybersecurity research prototype exploring how to limit sensitive-data exposure after an account compromise.
 
-AEGIS-0 demonstrates how tenant-scoped authorization, two-person export approval, persistent exposure budgets, selective export suspension, encrypted records and independently anchored audit checks can cooperate in a small reference monitor. It is not a new cryptographic primitive, a production enterprise security product, or a claim of resistance to every attacker.
+Instead of assuming every intrusion can be prevented, AEGIS-0 investigates how independent authorization and data-release controls can reduce potential damage.
 
-> Synthetic data only. Do not deploy as a network service, use real credentials or store personal information. An AI-assisted prototype; no independent security audit.
+> **Research only.** Use synthetic data in a disposable local environment. Do not deploy as a network service or use real credentials or personal information. This project has not undergone independent security review.
 
-## Repository status
+## Research features
 
-Initial documentation only; the full v40 source and test package has not yet been uploaded. The original local publication candidate reported 196 automated tests and seven demonstration scenarios, but this repository does not yet contain the artifacts necessary to reproduce those results. A newer dependency candidate remains untested. No open-source license has yet been granted by the owner.
+- Authenticated AES-256 encryption for fixture records and backups
+- Password and time-based one-time password (TOTP) authentication
+- Tenant-scoped access control and least-privilege policies
+- Two-person approval for sensitive-data exports
+- Persistent cumulative access limits and selective export suspension
+- Tamper-evident audit records and encrypted snapshot inspection
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A[Local request] --> B[Strict gateway]
+    A[Local request] --> B[Request validation]
     B --> C[Password and TOTP session]
     C --> D[Tenant and role policy]
     D --> E[Exposure budgets and export approvals]
     E --> F[Authenticated encrypted fixture records]
     E --> G[Transactional audit]
-    G --> H[Independent checkpoint verification]
+    G --> H[Checkpoint verification]
     H --> I[Encrypted snapshot inspection]
 ```
 
-## What is not implemented
+## Source and documentation
 
-Production identity provisioning, SSO/WebAuthn, real device attestation, distributed limits, network defense, endpoint protection, hardware-backed keys, privileged-host defense, independent audit storage, live restore, high availability, independent security review. TOTP is not phishing-resistant. The backup inspector is not a restoration service.
+The original research package is available in [AEGIS-0-v40-Public-Research/](AEGIS-0-v40-Public-Research/). Its 41 tracked files have been preserved without content changes; the redundant outer directory has been removed.
+
+- [Project README and local demo instructions](AEGIS-0-v40-Public-Research/README.md)
+- [Threat model](AEGIS-0-v40-Public-Research/docs/THREAT_MODEL.md)
+- [Verification record and raw logs](AEGIS-0-v40-Public-Research/verification/RESULTS.md)
+- [Comparison scope](AEGIS-0-v40-Public-Research/docs/COMPARISON.md)
+- [Security reporting guidance](AEGIS-0-v40-Public-Research/SECURITY.md)
+- [한국어 설명서](AEGIS-0-v40-Public-Research/README.ko.md)
+
+## Verification and limitations
+
+The supplied local verification record reports 196 passing regression tests and seven successful demonstration scenarios using Python 3.13.5 and cryptography 46.0.4. These are historical functional-test results, not an independent security assessment. The newer dependency candidate was not tested; the historical dependency is not recommended for deployment. The repository reorganization does not constitute a new test run.
+
+Production identity integration, distributed authorization limits, network and endpoint defense, hardware-backed keys, privileged-host protection, live recovery, independent audit storage and independent security review are outside this prototype's verified scope. TOTP is not phishing-resistant.
+
+No open-source license has yet been authorized by the owner. See the [release checklist](AEGIS-0-v40-Public-Research/docs/RELEASE_CHECKLIST.md).
+
+## Feedback welcome
+
+Feedback on the threat model, authorization invariants, audit trust assumptions and practical deployment limitations is welcome. Please follow the security reporting guidance for suspected vulnerabilities.

@@ -51,3 +51,7 @@ No open-source license has yet been authorized by the owner. See the [release ch
 ## Feedback welcome
 
 Feedback on the threat model, authorization invariants, audit trust assumptions and practical deployment limitations is welcome. Please follow the security reporting guidance for suspected vulnerabilities.
+
+## Research update: v44-rc1
+
+[Local v44 verification report](research-updates/v44/RESULTS.md) — 169 completed tests reported in the local research environment. The v44 source package and raw logs are not yet uploaded; the source directory above remains v40-rc1. This is a report-only update, not a new source release.

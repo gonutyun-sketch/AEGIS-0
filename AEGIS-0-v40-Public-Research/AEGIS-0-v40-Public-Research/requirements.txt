@@ -1,0 +1,2 @@
+# Candidate dependency for review; compatibility not yet verified here.
+cryptography==51.0.1

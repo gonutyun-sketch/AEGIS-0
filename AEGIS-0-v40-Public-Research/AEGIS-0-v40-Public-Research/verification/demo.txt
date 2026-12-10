@@ -1,0 +1,7 @@
+PASS: MFA and masked read
+PASS: OTP replay rejected
+PASS: cross-tenant access rejected
+PASS: two-person approved export
+PASS: selective export pause
+PASS: revoked session rejected
+PASS: exact-checkpoint backup inspection and audit summary

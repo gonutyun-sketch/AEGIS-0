@@ -1,0 +1,5 @@
+Python 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+SQLite 3.46.1
+cryptography 46.0.4
+OpenSSL (cryptography): OpenSSL 3.5.5 27 Jan 2026
+OS Linux-6.18.64-x86_64-with-glibc2.41
